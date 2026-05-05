@@ -27,8 +27,11 @@ export class CommentsController {
 
   @Get('publication/:publicationId')
   @ApiOperation({ summary: 'Approved comments for a publication (public)' })
-  @ApiParam({ name: 'publicationId', format: 'uuid' })
-  findPublicByPublication(@Param('publicationId', ParseUUIDPipe) publicationId: string) {
+  @ApiParam({
+    name: 'publicationId',
+    description: 'UUID de la publicación, su slug o su clientRef (clave corta, p. ej. del mock).',
+  })
+  findPublicByPublication(@Param('publicationId') publicationId: string) {
     return this.comments.findApprovedForPublication(publicationId);
   }
 

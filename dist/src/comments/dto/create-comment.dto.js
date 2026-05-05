@@ -18,8 +18,12 @@ class CreateCommentDto {
 }
 exports.CreateCommentDto = CreateCommentDto;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsUUID)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Identificador de la publicación: UUID, slug único o clientRef (p. ej. id del mock en Angular: "1", "3").',
+    }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MinLength)(1),
+    (0, class_validator_1.MaxLength)(220),
     __metadata("design:type", String)
 ], CreateCommentDto.prototype, "publicationId", void 0);
 __decorate([

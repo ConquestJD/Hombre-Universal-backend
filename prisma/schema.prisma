@@ -44,6 +44,8 @@ model User {
 
 model Publication {
   id            String             @id @default(uuid())
+  /// Clave corta opcional alineada con el id del mock del frontend (ej. "1", "3"). Debe ser único si se usa.
+  clientRef     String?            @unique @map("client_ref")
   title         String
   slug          String             @unique
   type          PublicationType

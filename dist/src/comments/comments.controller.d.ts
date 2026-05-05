@@ -13,6 +13,8 @@ export declare class CommentsController {
             name: string;
         };
         content: string;
+        status: import("@prisma/client").$Enums.CommentStatus;
+        publicationId: string;
     }[]>;
     create(user: {
         id: string;

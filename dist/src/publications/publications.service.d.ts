@@ -17,6 +17,7 @@ export declare class PublicationsService {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            clientRef: string | null;
             slug: string;
             title: string;
             type: import("@prisma/client").$Enums.PublicationType;
@@ -51,6 +52,7 @@ export declare class PublicationsService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        clientRef: string | null;
         slug: string;
         title: string;
         type: import("@prisma/client").$Enums.PublicationType;
@@ -68,6 +70,7 @@ export declare class PublicationsService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        clientRef: string | null;
         slug: string;
         title: string;
         type: import("@prisma/client").$Enums.PublicationType;
@@ -85,6 +88,7 @@ export declare class PublicationsService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        clientRef: string | null;
         slug: string;
         title: string;
         type: import("@prisma/client").$Enums.PublicationType;

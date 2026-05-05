@@ -42,8 +42,9 @@ async function main() {
 
   const article = await prisma.publication.upsert({
     where: { slug: 'cultura-y-sentido-en-tiempos-modernos' },
-    update: {},
+    update: { clientRef: '1' },
     create: {
+      clientRef: '1',
       title: 'Cultura y sentido en tiempos modernos',
       slug: 'cultura-y-sentido-en-tiempos-modernos',
       type: PublicationType.ARTICLE,
@@ -60,8 +61,9 @@ async function main() {
 
   const essay = await prisma.publication.upsert({
     where: { slug: 'ensayo-sobre-el-desarrollo-humano' },
-    update: {},
+    update: { clientRef: '2' },
     create: {
+      clientRef: '2',
       title: 'Ensayo sobre el desarrollo humano',
       slug: 'ensayo-sobre-el-desarrollo-humano',
       type: PublicationType.ESSAY,
@@ -78,8 +80,9 @@ async function main() {
 
   const libretto = await prisma.publication.upsert({
     where: { slug: 'libreto-muestra-vol-i' },
-    update: {},
+    update: { clientRef: 'lib-1' },
     create: {
+      clientRef: 'lib-1',
       title: 'Libreto muestra — Vol. I',
       slug: 'libreto-muestra-vol-i',
       type: PublicationType.LIBRETTO,
@@ -96,7 +99,26 @@ async function main() {
     },
   });
 
-  const seedPublicationIds = [article.id, essay.id, libretto.id];
+  /** Alineado con el artículo id "3" del mock del frontend (Hombre Universal Angular). */
+  const qhapaq = await prisma.publication.upsert({
+    where: { slug: 'qhapaq-nan-qhapaq-kuna-ruta-sabiduria-andina' },
+    update: { clientRef: '3' },
+    create: {
+      clientRef: '3',
+      title: 'Qhapaq Ñan — Qhapaq Kuna',
+      slug: 'qhapaq-nan-qhapaq-kuna-ruta-sabiduria-andina',
+      type: PublicationType.ARTICLE,
+      excerpt:
+        'El Qhapaq Ñan como ruta de sabiduría andina (contenido resumido de ejemplo; sustituir por el cuerpo real si lo desea).',
+      content:
+        'Texto de ejemplo enlazado al mock del sitio. Puede reemplazar este contenido desde el panel admin o por migración.\n\n',
+      category: 'Filosofía',
+      status: PublicationStatus.PUBLISHED,
+      coverImageUrl: null,
+    },
+  });
+
+  const seedPublicationIds = [article.id, essay.id, libretto.id, qhapaq.id];
   await prisma.comment.deleteMany({
     where: { publicationId: { in: seedPublicationIds }, userId: reader.id },
   });

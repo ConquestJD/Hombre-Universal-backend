@@ -5,7 +5,8 @@ import { QueryAdminCommentsDto } from './dto/query-admin-comments.dto';
 export declare class CommentsService {
     private readonly prisma;
     constructor(prisma: PrismaService);
-    findApprovedForPublication(publicationId: string): Promise<{
+    resolvePublishedPublicationId(ref: string): Promise<string>;
+    findApprovedForPublication(publicationRef: string): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -14,6 +15,8 @@ export declare class CommentsService {
             name: string;
         };
         content: string;
+        status: import("@prisma/client").$Enums.CommentStatus;
+        publicationId: string;
     }[]>;
     create(userId: string, dto: CreateCommentDto): Promise<{
         id: string;

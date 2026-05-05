@@ -7,12 +7,15 @@ import { CommentStatus, PublicationStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateCommentDto } from './dto/create-comment.dto';
 import { QueryAdminCommentsDto } from './dto/query-admin-comments.dto';
+import { isUuidString } from './publication-ref.util';
 
 const commentPublicSelect = {
   id: true,
   content: true,
   createdAt: true,
   updatedAt: true,
+  status: true,
+  publicationId: true,
   user: { select: { id: true, name: true } },
 } as const;
 
@@ -20,14 +23,41 @@ const commentPublicSelect = {
 export class CommentsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findApprovedForPublication(publicationId: string) {
-    const publication = await this.prisma.publication.findUnique({
-      where: { id: publicationId },
-      select: { id: true },
-    });
-    if (!publication) {
+  /**
+   * Resuelve referencia enviada por el cliente (UUID, slug o clientRef) al id real
+   * de una publicación publicada.
+   */
+  async resolvePublishedPublicationId(ref: string): Promise<string> {
+    const trimmed = ref.trim();
+    if (!trimmed) {
       throw new NotFoundException('Publication not found');
     }
+
+    if (isUuidString(trimmed)) {
+      const byId = await this.prisma.publication.findFirst({
+        where: { id: trimmed, status: PublicationStatus.PUBLISHED },
+        select: { id: true },
+      });
+      if (byId) return byId.id;
+    }
+
+    const bySlug = await this.prisma.publication.findFirst({
+      where: { slug: trimmed, status: PublicationStatus.PUBLISHED },
+      select: { id: true },
+    });
+    if (bySlug) return bySlug.id;
+
+    const byClientRef = await this.prisma.publication.findFirst({
+      where: { clientRef: trimmed, status: PublicationStatus.PUBLISHED },
+      select: { id: true },
+    });
+    if (byClientRef) return byClientRef.id;
+
+    throw new NotFoundException('Publication not found');
+  }
+
+  async findApprovedForPublication(publicationRef: string) {
+    const publicationId = await this.resolvePublishedPublicationId(publicationRef);
 
     return this.prisma.comment.findMany({
       where: { publicationId, status: CommentStatus.APPROVED },
@@ -37,12 +67,7 @@ export class CommentsService {
   }
 
   async create(userId: string, dto: CreateCommentDto) {
-    const publication = await this.prisma.publication.findUnique({
-      where: { id: dto.publicationId },
-    });
-    if (!publication || publication.status !== PublicationStatus.PUBLISHED) {
-      throw new NotFoundException('Publication not found or not published');
-    }
+    const publicationId = await this.resolvePublishedPublicationId(dto.publicationId);
 
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
@@ -57,7 +82,7 @@ export class CommentsService {
         content: dto.content.trim(),
         status: CommentStatus.PENDING,
         userId,
-        publicationId: dto.publicationId,
+        publicationId,
       },
       select: {
         ...commentPublicSelect,

@@ -51,8 +51,11 @@ exports.CommentsController = CommentsController;
 __decorate([
     (0, common_1.Get)('publication/:publicationId'),
     (0, swagger_1.ApiOperation)({ summary: 'Approved comments for a publication (public)' }),
-    (0, swagger_1.ApiParam)({ name: 'publicationId', format: 'uuid' }),
-    __param(0, (0, common_1.Param)('publicationId', common_1.ParseUUIDPipe)),
+    (0, swagger_1.ApiParam)({
+        name: 'publicationId',
+        description: 'UUID de la publicación, su slug o su clientRef (clave corta, p. ej. del mock).',
+    }),
+    __param(0, (0, common_1.Param)('publicationId')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)

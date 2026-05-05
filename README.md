@@ -68,15 +68,43 @@ Stack: NestJS, PostgreSQL, Prisma, JWT, bcrypt, Swagger, `class-validator`.
 ## Compile and run the project
 
 ```bash
-# development
-$ npm run start
+# compilar
+$ npm run build
 
-# watch mode
+# desarrollo (watch)
 $ npm run start:dev
 
-# production mode
-$ npm run start:prod
+# producción local (tras `npm run build`)
+$ npm run start
 ```
+
+`start` ejecuta `node dist/main.js` (adecuado para Railway y contenedores sin `@nestjs/cli`).
+
+## Railway
+
+En el servicio, **Variables** (entorno):
+
+| Variable | Obligatoria | Descripción |
+|----------|------------|--------------|
+| `DATABASE_URL` | Sí | Usa la URL del plugin Postgres de Railway o tu propia cadena. |
+| `JWT_SECRET` | Sí | Secreto largo y aleatorio (ej. `openssl rand -base64 48`). Sin esto la app falla al arrancar. |
+| `FRONTEND_URL` | Recomendada | URL del frontend Angular (CORS), ej. `https://tu-dominio.com`. |
+| `JWT_EXPIRES_IN` | No | Por defecto el código usa `7d` si no existe. |
+| `PORT` | No | Railway suele definirla; escucha en `PORT`. |
+
+**Comando de despliegue sugerido** (build + migraciones + arranque), en *Deploy* → *Custom Start Command* o como script:
+
+El repo incluye `railway.toml` con `buildCommand` y `startCommand` (`npm run start` → `node dist/main.js`). Eso **sustituye** lo que tengas guardado en el dashboard.
+
+Migraciones (una vez o en cada despliegue):
+
+```bash
+npx prisma migrate deploy && npm run start
+```
+
+(o ejecuta las migraciones una vez en un paso aparte).
+
+Puedes usar en Railway **`deploy.preDeployCommand`** en `railway.toml` si quieres migrar antes de arrancar.
 
 ## Run tests
 

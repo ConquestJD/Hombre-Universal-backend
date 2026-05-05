@@ -4,7 +4,8 @@ import request from 'supertest';
 import { App } from 'supertest/types';
 import { AppModule } from './../src/app.module';
 
-const describeDb = process.env.DATABASE_URL ? describe : describe.skip;
+const describeDb =
+  process.env.DATABASE_URL && process.env.JWT_SECRET ? describe : describe.skip;
 
 describeDb('Hombre Universal API (e2e)', () => {
   let app: INestApplication<App>;

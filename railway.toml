@@ -1,0 +1,9 @@
+# Build y arranque explícitos (evita comandos heredados en el dashboard).
+# https://docs.railway.com/guides/config-as-code
+
+[build]
+buildCommand = "npm run build"
+
+[deploy]
+startCommand = "npm run start"
+restartPolicyType = "ON_FAILURE"

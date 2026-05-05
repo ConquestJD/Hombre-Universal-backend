@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
@@ -7,7 +8,25 @@ import { join } from 'path';
 import { AppModule } from './app.module';
 import { PrismaClientExceptionFilter } from './common/filters/prisma-client-exception.filter';
 
+function assertCriticalEnv(): void {
+  const missing = ['JWT_SECRET', 'DATABASE_URL'].filter(
+    (key) => !process.env[key]?.trim(),
+  );
+  if (missing.length === 0) {
+    return;
+  }
+  console.error(
+    '\n[Hombre Universal] Faltan variables de entorno:\n',
+    missing.map((k) => `  • ${k}`).join('\n'),
+    '\n\nRailway: entra en el servicio **Node/Web** (no en Postgres) → pestaña Variables.\n' +
+      'Crea cada variable con el nombre exacto de arriba. Guarda y vuelve a desplegar.\n' +
+      'Si el Start Command es manual, debe ser solo `npm run start` (sin `nest start` antiguo).\n',
+  );
+  process.exit(1);
+}
+
 async function bootstrap() {
+  assertCriticalEnv();
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const config = app.get(ConfigService);
 

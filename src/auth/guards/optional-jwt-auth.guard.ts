@@ -1,5 +1,8 @@
-import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import {
+  Injectable,
+  CanActivate,
+  ExecutionContext,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
 import { UserRole } from '@prisma/client';
@@ -17,7 +20,6 @@ type RequestWithUser = Request & { user?: JwtUserPayload };
 export class OptionalJwtAuthGuard implements CanActivate {
   constructor(
     private readonly jwt: JwtService,
-    private readonly config: ConfigService,
     private readonly prisma: PrismaService,
   ) {}
 
@@ -29,9 +31,7 @@ export class OptionalJwtAuthGuard implements CanActivate {
     }
     const token = header.slice(7);
     try {
-      const payload = await this.jwt.verifyAsync<JwtPayload>(token, {
-        secret: this.config.getOrThrow<string>('JWT_SECRET'),
-      });
+      const payload = await this.jwt.verifyAsync<JwtPayload>(token);
       const row = await this.prisma.user.findUnique({
         where: { id: payload.sub },
         select: { id: true, email: true, name: true, role: true, isActive: true },

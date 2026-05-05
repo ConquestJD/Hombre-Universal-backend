@@ -10,7 +10,11 @@ import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      // Variables vienen de process.env (.env cargado al inicio en main.ts vía dotenv/config).
+      ignoreEnvFile: true,
+    }),
     CommonModule,
     PrismaModule,
     AuthModule,

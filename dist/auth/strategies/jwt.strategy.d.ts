@@ -1,5 +1,4 @@
 import { Strategy } from 'passport-jwt';
-import { ConfigService } from '@nestjs/config';
 import { UserRole } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 export type JwtPayload = {
@@ -11,9 +10,8 @@ declare const JwtStrategy_base: new (...args: [opt: import("passport-jwt").Strat
     validate(...args: any[]): unknown;
 };
 export declare class JwtStrategy extends JwtStrategy_base {
-    private readonly config;
     private readonly prisma;
-    constructor(config: ConfigService, prisma: PrismaService);
+    constructor(prisma: PrismaService);
     validate(payload: JwtPayload): Promise<{
         id: string;
         email: string;

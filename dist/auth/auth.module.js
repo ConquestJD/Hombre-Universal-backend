@@ -8,9 +8,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthModule = void 0;
 const common_1 = require("@nestjs/common");
-const config_1 = require("@nestjs/config");
 const jwt_1 = require("@nestjs/jwt");
 const passport_1 = require("@nestjs/passport");
+const env_required_1 = require("../common/env-required");
 const auth_controller_1 = require("./auth.controller");
 const auth_service_1 = require("./auth.service");
 const jwt_strategy_1 = require("./strategies/jwt.strategy");
@@ -22,12 +22,10 @@ exports.AuthModule = AuthModule = __decorate([
         imports: [
             passport_1.PassportModule.register({ defaultStrategy: 'jwt' }),
             jwt_1.JwtModule.registerAsync({
-                imports: [config_1.ConfigModule],
-                inject: [config_1.ConfigService],
-                useFactory: (config) => ({
-                    secret: config.getOrThrow('JWT_SECRET'),
+                useFactory: () => ({
+                    secret: (0, env_required_1.envRequired)('JWT_SECRET'),
                     signOptions: {
-                        expiresIn: config.get('JWT_EXPIRES_IN', '7d'),
+                        expiresIn: (process.env.JWT_EXPIRES_IN ?? '7d'),
                     },
                 }),
             }),

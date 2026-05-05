@@ -22,7 +22,10 @@ exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
         imports: [
-            config_1.ConfigModule.forRoot({ isGlobal: true }),
+            config_1.ConfigModule.forRoot({
+                isGlobal: true,
+                ignoreEnvFile: true,
+            }),
             common_module_1.CommonModule,
             prisma_module_1.PrismaModule,
             auth_module_1.AuthModule,

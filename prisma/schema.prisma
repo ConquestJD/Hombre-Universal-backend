@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  READER
+}
+
+enum PublicationType {
+  ARTICLE
+  ESSAY
+  LIBRETTO
+}
+
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum CommentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  role         UserRole  @default(READER)
+  isActive     Boolean   @default(true) @map("is_active")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  comments     Comment[]
+
+  @@map("users")
+}
+
+model Publication {
+  id            String             @id @default(uuid())
+  title         String
+  slug          String             @unique
+  type          PublicationType
+  excerpt       String
+  content       String             @db.Text
+  coverImageUrl String?            @map("cover_image_url")
+  category      String?
+  status        PublicationStatus  @default(DRAFT)
+  fileUrl       String?            @map("file_url")
+  fileName      String?            @map("file_name")
+  fileType      String?            @map("file_type")
+  pageCount     Int?               @map("page_count")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+  comments      Comment[]
+
+  @@map("publications")
+}
+
+model Comment {
+  id            String        @id @default(uuid())
+  content       String        @db.Text
+  status        CommentStatus @default(PENDING)
+  userId        String        @map("user_id")
+  publicationId String        @map("publication_id")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  publication   Publication   @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  @@index([publicationId])
+  @@index([userId])
+  @@index([status])
+  @@map("comments")
+}

@@ -1,0 +1,23 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
+import { CommentsModule } from './comments/comments.module';
+import { CommonModule } from './common/common.module';
+import { PrismaModule } from './prisma/prisma.module';
+import { PublicationsModule } from './publications/publications.module';
+import { UploadsModule } from './uploads/uploads.module';
+import { UsersModule } from './users/users.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    CommonModule,
+    PrismaModule,
+    AuthModule,
+    UsersModule,
+    PublicationsModule,
+    CommentsModule,
+    UploadsModule,
+  ],
+})
+export class AppModule {}

@@ -4,4 +4,5 @@ node_modules
 
 /generated/prisma
 
-uploads/
+# Carpeta de ficheros subidos en la raíz del repo (Multer), no el módulo Nest en src/uploads
+/uploads/

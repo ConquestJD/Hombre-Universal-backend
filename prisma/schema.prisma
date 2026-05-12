@@ -81,3 +81,18 @@ model Comment {
   @@index([status])
   @@map("comments")
 }
+
+/// Frases o pensamientos breves (vista «Paramitas» en el front).
+model Paramita {
+  id           String    @id @default(uuid())
+  body         String    @db.Text
+  attribution  String?
+  sortOrder    Int       @default(0) @map("sort_order")
+  published    Boolean   @default(true)
+  publishedAt  DateTime? @map("published_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@index([published, sortOrder])
+  @@map("paramitas")
+}

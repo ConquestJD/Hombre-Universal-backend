@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
 import { CommentsModule } from './comments/comments.module';
 import { CommonModule } from './common/common.module';
+import { ParamitasModule } from './paramitas/paramitas.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { PublicationsModule } from './publications/publications.module';
 import { UploadsModule } from './uploads/uploads.module';
@@ -21,6 +22,7 @@ import { UsersModule } from './users/users.module';
     UsersModule,
     PublicationsModule,
     CommentsModule,
+    ParamitasModule,
     UploadsModule,
   ],
 })

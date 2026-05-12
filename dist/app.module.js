@@ -12,6 +12,7 @@ const config_1 = require("@nestjs/config");
 const auth_module_1 = require("./auth/auth.module");
 const comments_module_1 = require("./comments/comments.module");
 const common_module_1 = require("./common/common.module");
+const paramitas_module_1 = require("./paramitas/paramitas.module");
 const prisma_module_1 = require("./prisma/prisma.module");
 const publications_module_1 = require("./publications/publications.module");
 const uploads_module_1 = require("./uploads/uploads.module");
@@ -32,6 +33,7 @@ exports.AppModule = AppModule = __decorate([
             users_module_1.UsersModule,
             publications_module_1.PublicationsModule,
             comments_module_1.CommentsModule,
+            paramitas_module_1.ParamitasModule,
             uploads_module_1.UploadsModule,
         ],
     })

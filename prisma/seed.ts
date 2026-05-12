@@ -225,6 +225,38 @@ async function main() {
     ],
   });
 
+  const existingParamitas = await prisma.paramita.count();
+  if (existingParamitas === 0) {
+    const now = new Date();
+    await prisma.paramita.createMany({
+      data: [
+        {
+          body:
+            'La reflexión puede integrarse en nuestra manera de estar en el mundo, no solo como instrumento puntual.',
+          attribution: null,
+          sortOrder: 0,
+          published: true,
+          publishedAt: now,
+        },
+        {
+          body: 'Las respuestas a todo existen antes que todas las preguntas.',
+          attribution: null,
+          sortOrder: 1,
+          published: true,
+          publishedAt: now,
+        },
+        {
+          body:
+            'La palabra verdaderamente alumbra solo cuando lleva dentro la semilla de una experiencia vivida interiormente.',
+          attribution: 'Hombre Universal',
+          sortOrder: 2,
+          published: true,
+          publishedAt: now,
+        },
+      ],
+    });
+  }
+
   console.log('Seed OK:', {
     admin: admin.email,
     reader: reader.email,

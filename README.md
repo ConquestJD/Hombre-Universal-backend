@@ -1,36 +1,38 @@
 # Hombre Universal · API
 
-API REST de la revista digital **Hombre Universal**. Gestiona usuarios, publicaciones, comentarios, paramitas y archivos para el frontend `hombreuniversal`.
+🇬🇧 English · 🇪🇸 [Español](README.es.md)
 
-## Módulos
+REST API for **Hombre Universal**, a digital magazine. It manages users, publications, comments, *paramitas* and file uploads for the `hombreuniversal` frontend.
 
-| Módulo | Qué hace |
+## Modules
+
+| Module | What it does |
 |---|---|
-| `auth` | Registro y login con JWT (Passport) |
-| `users` | Usuarios y roles |
-| `publications` | Artículos, ensayos, libretos y memorias; se buscan por UUID, `slug` o `clientRef` |
-| `comments` | Comentarios por publicación |
-| `paramitas` | CRUD de paramitas |
-| `uploads` | Subida de imágenes (Multer) |
+| `auth` | Sign-up and login with JWT (Passport) |
+| `users` | Users and roles |
+| `publications` | Articles, essays, scripts and memoirs; looked up by UUID, `slug` or `clientRef` |
+| `comments` | Comments per publication |
+| `paramitas` | CRUD for *paramitas* |
+| `uploads` | Image uploads (Multer) |
 
-## Stack
+## Tech stack
 
-| Capa | Tecnología |
+| Layer | Technology |
 |---|---|
 | Framework | NestJS 11 + TypeScript |
-| Base de datos | PostgreSQL + Prisma 7 (adapter `pg`) |
-| Seguridad | JWT, bcrypt, class-validator |
-| Documentación | Swagger en `/api/docs` |
-| Despliegue | Railway |
+| Database | PostgreSQL + Prisma 7 (`pg` adapter) |
+| Security | JWT, bcrypt, class-validator |
+| Docs | Swagger at `/api/docs` |
+| Deployment | Railway |
 
-## Configuración
+## Configuration
 
-Copia `.env.example` a `.env`: `DATABASE_URL`, `PORT`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `FRONTEND_URL`. La app no arranca si falta alguna variable crítica.
+Copy `.env.example` to `.env`: `DATABASE_URL`, `PORT`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `FRONTEND_URL`. The app refuses to start if a critical variable is missing.
 
-## Desarrollo local
+## Local development
 
 ```bash
-npm install          # genera Prisma Client
+npm install          # also generates Prisma Client
 npm run db:migrate
 npm run db:seed
 npm run start:dev    # http://localhost:3000
@@ -38,4 +40,4 @@ npm run start:dev    # http://localhost:3000
 
 ---
 
-Desarrollado por [Juan Diego Huamán](https://www.linkedin.com/in/juandiegohuaman/) · [NeoWeb](https://neoweb.website)
+Built by [Juan Diego Huamán](https://www.linkedin.com/in/juandiegohuaman/) · [NeoWeb](https://neoweb.website)
